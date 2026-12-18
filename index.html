@@ -1,9 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TestDL - Coming Soon</title>
+    <title>TestDL - Prossimamente</title>
+    <meta name="description" content="testdl.it è in costruzione: il nuovo sito arriva a Capodanno.">
+    <link rel="canonical" href="https://www.testdl.it/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TestDL">
+    <meta property="og:url" content="https://www.testdl.it/">
+    <meta property="og:title" content="TestDL - Prossimamente">
+    <meta property="og:description" content="testdl.it è in costruzione: il nuovo sito arriva a Capodanno.">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta name="theme-color" content="#6a11cb">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -24,6 +37,7 @@
         }
         
         .container {
+            position: relative;
             max-width: 900px;
             width: 100%;
             text-align: center;
@@ -47,7 +61,42 @@
         .logo span {
             color: #ffd166;
         }
-        
+
+        .lang-switch {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+        }
+
+        .lang-switch button {
+            border: 0;
+            background: transparent;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            opacity: 0.75;
+            transition: all 0.3s;
+        }
+
+        .lang-switch button:hover {
+            opacity: 1;
+        }
+
+        .lang-switch button[aria-pressed="true"] {
+            background: #ffd166;
+            color: #2d1b69;
+            opacity: 1;
+        }
+
         .domain-name {
             font-size: 2.8rem;
             font-weight: 700;
@@ -199,7 +248,7 @@
         
         @media (max-width: 480px) {
             .container {
-                padding: 30px 20px;
+                padding: 70px 20px 30px;
             }
             
             .logo {
@@ -216,112 +265,164 @@
             }
             
             .countdown {
-                gap: 10px;
+                gap: 8px;
             }
             
             .countdown-item {
-                min-width: 70px;
-                padding: 10px 5px;
+                min-width: 62px;
+                padding: 10px 4px;
             }
             
             .countdown-value {
                 font-size: 1.7rem;
+            }
+
+            .countdown-label {
+                font-size: 0.65rem;
+                letter-spacing: 0.5px;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="logo">TestDL</div>
+        <div class="lang-switch" role="group" aria-label="Lingua / Language">
+            <button type="button" data-lang="it" aria-pressed="true" lang="it">IT</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+
+        <div class="logo">Test<span>DL</span></div>
         <h1 class="domain-name">testdl.it</h1>
-        <p class="tagline">Something amazing is on the way!</p>
-        
-        <div class="coming-soon">Coming Soon</div>
-        
+        <p class="tagline" data-i18n="tagline">Qualcosa di straordinario sta arrivando!</p>
+
+        <div class="coming-soon" data-i18n="comingSoon">Prossimamente</div>
+
         <div class="countdown">
             <div class="countdown-item">
-                <span class="countdown-value" id="days">59</span>
-                <span class="countdown-label">Days</span>
+                <span class="countdown-value" id="days">--</span>
+                <span class="countdown-label" data-i18n="days">Giorni</span>
             </div>
             <div class="countdown-item">
-                <span class="countdown-value" id="hours">00</span>
-                <span class="countdown-label">Hours</span>
+                <span class="countdown-value" id="hours">--</span>
+                <span class="countdown-label" data-i18n="hours">Ore</span>
             </div>
             <div class="countdown-item">
-                <span class="countdown-value" id="minutes">00</span>
-                <span class="countdown-label">Minutes</span>
+                <span class="countdown-value" id="minutes">--</span>
+                <span class="countdown-label" data-i18n="minutes">Minuti</span>
             </div>
             <div class="countdown-item">
-                <span class="countdown-value" id="seconds">00</span>
-                <span class="countdown-label">Seconds</span>
+                <span class="countdown-value" id="seconds">--</span>
+                <span class="countdown-label" data-i18n="seconds">Secondi</span>
             </div>
         </div>
-        
-        <p class="description">
-            We're working hard to bring you an incredible online experience. Our website is currently under construction and will be launching soon. Stay tuned for updates!
+
+        <p class="description" data-i18n="description">
+            Stiamo lavorando per offrirti un'esperienza online incredibile. Il sito è in costruzione e sarà online a Capodanno. Resta sintonizzato!
         </p>
-        
+
         <div class="contact">
-            <p>For inquiries, please contact us at:</p>
+            <p data-i18n="contact">Per informazioni scrivici a:</p>
             <p><a href="mailto:hello@testdl.it">hello@testdl.it</a></p>
         </div>
-        
+
         <div class="social-icons">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
         </div>
-        
+
         <div class="footer">
-            <p>&copy; 2026 TestDL. All Rights Reserved.</p>
+            <p>&copy; 2026 TestDL. <span data-i18n="rights">Tutti i diritti riservati.</span></p>
         </div>
     </div>
 
     <script>
-        // Set the date we're counting down to (2 months from now)
-        const countDownDate = new Date();
-        countDownDate.setMonth(countDownDate.getMonth() + 2);
-        
-        // Update the countdown every 1 second
-        const countdownFunction = setInterval(function() {
-            // Get today's date and time
-            const now = new Date().getTime();
-            
-            // Find the distance between now and the countdown date
-            const distance = countDownDate - now;
-            
-            // Time calculations for days, hours, minutes and seconds
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            
-            // Display the result
-            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
-            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
-            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
-            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
-            
-            // If the countdown is over, write some text
-            if (distance < 0) {
-                clearInterval(countdownFunction);
-                document.querySelector(".countdown").innerHTML = "<h2>WE'RE LIVE!</h2>";
+        // Testi della pagina in italiano (predefinito) e inglese
+        const translations = {
+            it: {
+                title: "TestDL - Prossimamente",
+                metaDescription: "testdl.it è in costruzione: il nuovo sito arriva a Capodanno.",
+                tagline: "Qualcosa di straordinario sta arrivando!",
+                comingSoon: "Prossimamente",
+                days: "Giorni",
+                hours: "Ore",
+                minutes: "Minuti",
+                seconds: "Secondi",
+                description: "Stiamo lavorando per offrirti un'esperienza online incredibile. Il sito è in costruzione e sarà online a Capodanno. Resta sintonizzato!",
+                contact: "Per informazioni scrivici a:",
+                rights: "Tutti i diritti riservati.",
+                live: "CI SIAMO!"
+            },
+            en: {
+                title: "TestDL - Coming Soon",
+                metaDescription: "testdl.it is under construction: the new site launches on New Year's Day.",
+                tagline: "Something amazing is on the way!",
+                comingSoon: "Coming Soon",
+                days: "Days",
+                hours: "Hours",
+                minutes: "Minutes",
+                seconds: "Seconds",
+                description: "We're working hard to bring you an incredible online experience. Our website is under construction and will launch on New Year's Day. Stay tuned!",
+                contact: "For inquiries, please contact us at:",
+                rights: "All Rights Reserved.",
+                live: "WE'RE LIVE!"
             }
-        }, 1000);
-        
-        // Dynamic domain name update based on URL (optional feature)
-        document.addEventListener("DOMContentLoaded", function() {
-            // Extract domain from URL if viewing from actual domain
-            const currentHostname = window.location.hostname;
-            if (currentHostname !== "localhost" && currentHostname !== "127.0.0.1" && !currentHostname.includes("github.io")) {
-                document.querySelector('.domain-name').textContent = currentHostname;
-                document.querySelector('.logo span').textContent = currentHostname.replace('.com', '').replace('www.', '');
-                document.querySelector('.contact a').textContent = `hello@${currentHostname}`;
-                document.querySelector('.contact a').href = `mailto:hello@${currentHostname}`;
-                document.querySelector('.footer p').innerHTML = `&copy; ${new Date().getFullYear()} ${currentHostname}. All Rights Reserved.`;
-            }
+        };
+
+        let currentLang = "it";
+
+        function setLanguage(lang) {
+            if (!translations[lang]) lang = "it";
+            currentLang = lang;
+            const t = translations[lang];
+            document.documentElement.lang = lang;
+            document.title = t.title;
+            document.querySelector('meta[name="description"]').content = t.metaDescription;
+            document.querySelectorAll("[data-i18n]").forEach(function (el) {
+                el.textContent = t[el.dataset.i18n];
+            });
+            document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+                btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+            });
+            try { localStorage.setItem("lang", lang); } catch (e) {}
+        }
+
+        document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+            btn.addEventListener("click", function () { setLanguage(btn.dataset.lang); });
         });
+
+        // Lingua: ?lang=en nell'URL, altrimenti l'ultima scelta, altrimenti italiano
+        let savedLang = null;
+        try { savedLang = localStorage.getItem("lang"); } catch (e) {}
+        setLanguage(new URLSearchParams(location.search).get("lang") || savedLang || "it");
+
+        // Conto alla rovescia fino a Capodanno: mezzanotte del 1° gennaio 2027, ora italiana
+        const countDownDate = new Date("2027-01-01T00:00:00+01:00").getTime();
+
+        function pad(n) {
+            return n < 10 ? "0" + n : String(n);
+        }
+
+        function updateCountdown() {
+            const distance = countDownDate - Date.now();
+
+            if (distance <= 0) {
+                clearInterval(countdownTimer);
+                const countdown = document.querySelector(".countdown");
+                countdown.innerHTML = '<h2 data-i18n="live"></h2>';
+                countdown.querySelector("h2").textContent = translations[currentLang].live;
+                return;
+            }
+
+            document.getElementById("days").textContent = pad(Math.floor(distance / 86400000));
+            document.getElementById("hours").textContent = pad(Math.floor((distance % 86400000) / 3600000));
+            document.getElementById("minutes").textContent = pad(Math.floor((distance % 3600000) / 60000));
+            document.getElementById("seconds").textContent = pad(Math.floor((distance % 60000) / 1000));
+        }
+
+        const countdownTimer = setInterval(updateCountdown, 1000);
+        updateCountdown();
     </script>
 </body>
 </html>
