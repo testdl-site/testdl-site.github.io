@@ -35,8 +35,9 @@ jobs:
       - name: Minify
         run: |
           mkdir -p _site
-          # Copia tutto tranne cartelle di servizio, poi minimizza ogni file HTML
-          tar --exclude=./.git --exclude=./.github --exclude=./_site --exclude=./README.md -cf - . | tar -xf - -C _site
+          # Copia tutto tranne i file nascosti (.git, .github, configurazioni) e README,
+          # poi minimizza ogni file HTML: nel repository il codice resta leggibile
+          tar --exclude='./.*' --exclude=./_site --exclude=./README.md -cf - . | tar -xf - -C _site
           find _site -name '*.html' -print0 | while IFS= read -r -d '' f; do
             npx --yes html-minifier-terser@7 \
               --collapse-whitespace --conservative-collapse \

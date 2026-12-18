@@ -1,428 +1,437 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TestDL - Prossimamente</title>
-    <meta name="description" content="testdl.it è in costruzione: il nuovo sito arriva a Capodanno.">
-    <link rel="canonical" href="https://www.testdl.it/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="TestDL">
-    <meta property="og:url" content="https://www.testdl.it/">
-    <meta property="og:title" content="TestDL - Prossimamente">
-    <meta property="og:description" content="testdl.it è in costruzione: il nuovo sito arriva a Capodanno.">
-    <meta property="og:locale" content="it_IT">
-    <meta property="og:locale:alternate" content="en_GB">
-    <meta name="theme-color" content="#6a11cb">
-    <link rel="icon" href="favicon.ico" sizes="32x32">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-            color: #fff;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        
-        .container {
-            position: relative;
-            max-width: 900px;
-            width: 100%;
-            text-align: center;
-            padding: 40px 30px;
-            background-color: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .logo {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-            color: #fff;
-            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .logo span {
-            color: #ffd166;
-        }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TestDL - Prossimamente</title>
+        <meta name="description" content="testdl.it è in costruzione: il nuovo sito arriva a Capodanno." />
+        <link rel="canonical" href="https://www.testdl.it/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="TestDL" />
+        <meta property="og:url" content="https://www.testdl.it/" />
+        <meta property="og:title" content="TestDL - Prossimamente" />
+        <meta property="og:description" content="testdl.it è in costruzione: il nuovo sito arriva a Capodanno." />
+        <meta property="og:locale" content="it_IT" />
+        <meta property="og:locale:alternate" content="en_GB" />
+        <meta name="theme-color" content="#6a11cb" />
+        <link rel="icon" href="favicon.ico" sizes="32x32" />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            }
 
-        .lang-switch {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            display: flex;
-            gap: 4px;
-            padding: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 999px;
-        }
+            body {
+                background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+                color: #fff;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            }
 
-        .lang-switch button {
-            border: 0;
-            background: transparent;
-            color: #fff;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            cursor: pointer;
-            opacity: 0.75;
-            transition: all 0.3s;
-        }
-
-        .lang-switch button:hover {
-            opacity: 1;
-        }
-
-        .lang-switch button[aria-pressed="true"] {
-            background: #ffd166;
-            color: #2d1b69;
-            opacity: 1;
-        }
-
-        .domain-name {
-            font-size: 2.8rem;
-            font-weight: 700;
-            margin-bottom: 30px;
-            color: #fff;
-            letter-spacing: 1px;
-        }
-        
-        .tagline {
-            font-size: 1.5rem;
-            margin-bottom: 40px;
-            opacity: 0.9;
-            line-height: 1.5;
-        }
-        
-        .coming-soon {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 40px;
-            color: #ffd166;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-        }
-        
-        .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 50px;
-            flex-wrap: wrap;
-        }
-        
-        .countdown-item {
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-            padding: 20px 15px;
-            min-width: 100px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-        }
-        
-        .countdown-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            display: block;
-        }
-        
-        .countdown-label {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            opacity: 0.8;
-        }
-        
-        .description {
-            font-size: 1.2rem;
-            line-height: 1.6;
-            margin-bottom: 40px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            opacity: 0.9;
-        }
-        
-        .contact {
-            margin-bottom: 40px;
-        }
-        
-        .contact p {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-        
-        .contact a {
-            color: #ffd166;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        
-        .contact a:hover {
-            text-decoration: underline;
-        }
-        
-        .social-icons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-        }
-        
-        .social-icons a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            color: white;
-            font-size: 1.5rem;
-            transition: all 0.3s;
-        }
-        
-        .social-icons a:hover {
-            background: rgba(255, 209, 102, 0.8);
-            transform: translateY(-5px);
-        }
-        
-        .footer {
-            margin-top: 40px;
-            font-size: 0.9rem;
-            opacity: 0.7;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            padding-top: 20px;
-        }
-        
-        /* Responsive Styles */
-        @media (max-width: 768px) {
-            .logo {
-                font-size: 2.5rem;
-            }
-            
-            .domain-name {
-                font-size: 2rem;
-            }
-            
-            .coming-soon {
-                font-size: 2.2rem;
-                letter-spacing: 2px;
-            }
-            
-            .tagline {
-                font-size: 1.3rem;
-            }
-            
-            .countdown-item {
-                min-width: 80px;
-                padding: 15px 10px;
-            }
-            
-            .countdown-value {
-                font-size: 2rem;
-            }
-            
-            .description {
-                font-size: 1.1rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
             .container {
-                padding: 70px 20px 30px;
+                position: relative;
+                max-width: 900px;
+                width: 100%;
+                text-align: center;
+                padding: 40px 30px;
+                background-color: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                border-radius: 20px;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.1);
             }
-            
+
             .logo {
-                font-size: 2rem;
+                font-size: 3.5rem;
+                font-weight: 800;
+                margin-bottom: 10px;
+                letter-spacing: 2px;
+                color: #fff;
+                text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
             }
-            
+
+            .logo span {
+                color: #ffd166;
+            }
+
+            .lang-switch {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+                display: flex;
+                gap: 4px;
+                padding: 4px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 999px;
+            }
+
+            .lang-switch button {
+                border: 0;
+                background: transparent;
+                color: #fff;
+                font-size: 0.85rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                padding: 6px 12px;
+                border-radius: 999px;
+                cursor: pointer;
+                opacity: 0.75;
+                transition: all 0.3s;
+            }
+
+            .lang-switch button:hover {
+                opacity: 1;
+            }
+
+            .lang-switch button[aria-pressed="true"] {
+                background: #ffd166;
+                color: #2d1b69;
+                opacity: 1;
+            }
+
             .domain-name {
-                font-size: 1.7rem;
-            }
-            
-            .coming-soon {
-                font-size: 1.8rem;
+                font-size: 2.8rem;
+                font-weight: 700;
+                margin-bottom: 30px;
+                color: #fff;
                 letter-spacing: 1px;
             }
-            
+
+            .tagline {
+                font-size: 1.5rem;
+                margin-bottom: 40px;
+                opacity: 0.9;
+                line-height: 1.5;
+            }
+
+            .coming-soon {
+                font-size: 3rem;
+                font-weight: 800;
+                margin-bottom: 40px;
+                color: #ffd166;
+                text-transform: uppercase;
+                letter-spacing: 3px;
+            }
+
             .countdown {
-                gap: 8px;
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                margin-bottom: 50px;
+                flex-wrap: wrap;
             }
-            
+
             .countdown-item {
-                min-width: 62px;
-                padding: 10px 4px;
+                background: rgba(255, 255, 255, 0.15);
+                border-radius: 10px;
+                padding: 20px 15px;
+                min-width: 100px;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
             }
-            
+
             .countdown-value {
-                font-size: 1.7rem;
+                font-size: 2.5rem;
+                font-weight: 700;
+                display: block;
             }
 
             .countdown-label {
-                font-size: 0.65rem;
-                letter-spacing: 0.5px;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                opacity: 0.8;
             }
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="lang-switch" role="group" aria-label="Lingua / Language">
-            <button type="button" data-lang="it" aria-pressed="true" lang="it">IT</button>
-            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
-        </div>
 
-        <div class="logo">Test<span>DL</span></div>
-        <h1 class="domain-name">testdl.it</h1>
-        <p class="tagline" data-i18n="tagline">Qualcosa di straordinario sta arrivando!</p>
-
-        <div class="coming-soon" data-i18n="comingSoon">Prossimamente</div>
-
-        <div class="countdown">
-            <div class="countdown-item">
-                <span class="countdown-value" id="days">--</span>
-                <span class="countdown-label" data-i18n="days">Giorni</span>
-            </div>
-            <div class="countdown-item">
-                <span class="countdown-value" id="hours">--</span>
-                <span class="countdown-label" data-i18n="hours">Ore</span>
-            </div>
-            <div class="countdown-item">
-                <span class="countdown-value" id="minutes">--</span>
-                <span class="countdown-label" data-i18n="minutes">Minuti</span>
-            </div>
-            <div class="countdown-item">
-                <span class="countdown-value" id="seconds">--</span>
-                <span class="countdown-label" data-i18n="seconds">Secondi</span>
-            </div>
-        </div>
-
-        <p class="description" data-i18n="description">
-            Stiamo lavorando per offrirti un'esperienza online incredibile. Il sito è in costruzione e sarà online a Capodanno. Resta sintonizzato!
-        </p>
-
-        <div class="contact">
-            <p data-i18n="contact">Per informazioni scrivici a:</p>
-            <p><a href="mailto:hello@testdl.it">hello@testdl.it</a></p>
-        </div>
-
-        <div class="social-icons">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        </div>
-
-        <div class="footer">
-            <p>&copy; 2026 TestDL. <span data-i18n="rights">Tutti i diritti riservati.</span></p>
-        </div>
-    </div>
-
-    <script>
-        // Testi della pagina in italiano (predefinito) e inglese
-        const translations = {
-            it: {
-                title: "TestDL - Prossimamente",
-                metaDescription: "testdl.it è in costruzione: il nuovo sito arriva a Capodanno.",
-                tagline: "Qualcosa di straordinario sta arrivando!",
-                comingSoon: "Prossimamente",
-                days: "Giorni",
-                hours: "Ore",
-                minutes: "Minuti",
-                seconds: "Secondi",
-                description: "Stiamo lavorando per offrirti un'esperienza online incredibile. Il sito è in costruzione e sarà online a Capodanno. Resta sintonizzato!",
-                contact: "Per informazioni scrivici a:",
-                rights: "Tutti i diritti riservati.",
-                live: "CI SIAMO!"
-            },
-            en: {
-                title: "TestDL - Coming Soon",
-                metaDescription: "testdl.it is under construction: the new site launches on New Year's Day.",
-                tagline: "Something amazing is on the way!",
-                comingSoon: "Coming Soon",
-                days: "Days",
-                hours: "Hours",
-                minutes: "Minutes",
-                seconds: "Seconds",
-                description: "We're working hard to bring you an incredible online experience. Our website is under construction and will launch on New Year's Day. Stay tuned!",
-                contact: "For inquiries, please contact us at:",
-                rights: "All Rights Reserved.",
-                live: "WE'RE LIVE!"
+            .description {
+                font-size: 1.2rem;
+                line-height: 1.6;
+                margin-bottom: 40px;
+                max-width: 700px;
+                margin-left: auto;
+                margin-right: auto;
+                opacity: 0.9;
             }
-        };
 
-        let currentLang = "it";
+            .contact {
+                margin-bottom: 40px;
+            }
 
-        function setLanguage(lang) {
-            if (!translations[lang]) lang = "it";
-            currentLang = lang;
-            const t = translations[lang];
-            document.documentElement.lang = lang;
-            document.title = t.title;
-            document.querySelector('meta[name="description"]').content = t.metaDescription;
-            document.querySelectorAll("[data-i18n]").forEach(function (el) {
-                el.textContent = t[el.dataset.i18n];
-            });
+            .contact p {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+            }
+
+            .contact a {
+                color: #ffd166;
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s;
+            }
+
+            .contact a:hover {
+                text-decoration: underline;
+            }
+
+            .social-icons {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                margin-top: 30px;
+            }
+
+            .social-icons a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 50px;
+                height: 50px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+                color: white;
+                font-size: 1.5rem;
+                transition: all 0.3s;
+            }
+
+            .social-icons a:hover {
+                background: rgba(255, 209, 102, 0.8);
+                transform: translateY(-5px);
+            }
+
+            .footer {
+                margin-top: 40px;
+                font-size: 0.9rem;
+                opacity: 0.7;
+                border-top: 1px solid rgba(255, 255, 255, 0.2);
+                padding-top: 20px;
+            }
+
+            /* Responsive Styles */
+            @media (max-width: 768px) {
+                .logo {
+                    font-size: 2.5rem;
+                }
+
+                .domain-name {
+                    font-size: 2rem;
+                }
+
+                .coming-soon {
+                    font-size: 2.2rem;
+                    letter-spacing: 2px;
+                }
+
+                .tagline {
+                    font-size: 1.3rem;
+                }
+
+                .countdown-item {
+                    min-width: 80px;
+                    padding: 15px 10px;
+                }
+
+                .countdown-value {
+                    font-size: 2rem;
+                }
+
+                .description {
+                    font-size: 1.1rem;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .container {
+                    padding: 70px 20px 30px;
+                }
+
+                .logo {
+                    font-size: 2rem;
+                }
+
+                .domain-name {
+                    font-size: 1.7rem;
+                }
+
+                .coming-soon {
+                    font-size: 1.8rem;
+                    letter-spacing: 1px;
+                }
+
+                .countdown {
+                    gap: 8px;
+                }
+
+                .countdown-item {
+                    min-width: 62px;
+                    padding: 10px 4px;
+                }
+
+                .countdown-value {
+                    font-size: 1.7rem;
+                }
+
+                .countdown-label {
+                    font-size: 0.65rem;
+                    letter-spacing: 0.5px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="lang-switch" role="group" aria-label="Lingua / Language">
+                <button type="button" data-lang="it" aria-pressed="true" lang="it">IT</button>
+                <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            </div>
+
+            <div class="logo">Test<span>DL</span></div>
+            <h1 class="domain-name">testdl.it</h1>
+            <p class="tagline" data-i18n="tagline">Qualcosa di straordinario sta arrivando!</p>
+
+            <div class="coming-soon" data-i18n="comingSoon">Prossimamente</div>
+
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">--</span>
+                    <span class="countdown-label" data-i18n="days">Giorni</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">--</span>
+                    <span class="countdown-label" data-i18n="hours">Ore</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">--</span>
+                    <span class="countdown-label" data-i18n="minutes">Minuti</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">--</span>
+                    <span class="countdown-label" data-i18n="seconds">Secondi</span>
+                </div>
+            </div>
+
+            <p class="description" data-i18n="description">
+                Stiamo lavorando per offrirti un'esperienza online incredibile. Il sito è in costruzione e sarà online a
+                Capodanno. Resta sintonizzato!
+            </p>
+
+            <div class="contact">
+                <p data-i18n="contact">Per informazioni scrivici a:</p>
+                <p><a href="mailto:hello@testdl.it">hello@testdl.it</a></p>
+            </div>
+
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2026 TestDL. <span data-i18n="rights">Tutti i diritti riservati.</span></p>
+            </div>
+        </div>
+
+        <script>
+            // Testi della pagina in italiano (predefinito) e inglese
+            const translations = {
+                it: {
+                    title: "TestDL - Prossimamente",
+                    metaDescription: "testdl.it è in costruzione: il nuovo sito arriva a Capodanno.",
+                    tagline: "Qualcosa di straordinario sta arrivando!",
+                    comingSoon: "Prossimamente",
+                    days: "Giorni",
+                    hours: "Ore",
+                    minutes: "Minuti",
+                    seconds: "Secondi",
+                    description:
+                        "Stiamo lavorando per offrirti un'esperienza online incredibile. Il sito è in costruzione e sarà online a Capodanno. Resta sintonizzato!",
+                    contact: "Per informazioni scrivici a:",
+                    rights: "Tutti i diritti riservati.",
+                    live: "CI SIAMO!",
+                },
+                en: {
+                    title: "TestDL - Coming Soon",
+                    metaDescription: "testdl.it is under construction: the new site launches on New Year's Day.",
+                    tagline: "Something amazing is on the way!",
+                    comingSoon: "Coming Soon",
+                    days: "Days",
+                    hours: "Hours",
+                    minutes: "Minutes",
+                    seconds: "Seconds",
+                    description:
+                        "We're working hard to bring you an incredible online experience. Our website is under construction and will launch on New Year's Day. Stay tuned!",
+                    contact: "For inquiries, please contact us at:",
+                    rights: "All Rights Reserved.",
+                    live: "WE'RE LIVE!",
+                },
+            };
+
+            let currentLang = "it";
+
+            function setLanguage(lang) {
+                if (!translations[lang]) lang = "it";
+                currentLang = lang;
+                const t = translations[lang];
+                document.documentElement.lang = lang;
+                document.title = t.title;
+                document.querySelector('meta[name="description"]').content = t.metaDescription;
+                document.querySelectorAll("[data-i18n]").forEach(function (el) {
+                    el.textContent = t[el.dataset.i18n];
+                });
+                document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+                    btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+                });
+                try {
+                    localStorage.setItem("lang", lang);
+                } catch (e) {}
+            }
+
             document.querySelectorAll(".lang-switch button").forEach(function (btn) {
-                btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+                btn.addEventListener("click", function () {
+                    setLanguage(btn.dataset.lang);
+                });
             });
-            try { localStorage.setItem("lang", lang); } catch (e) {}
-        }
 
-        document.querySelectorAll(".lang-switch button").forEach(function (btn) {
-            btn.addEventListener("click", function () { setLanguage(btn.dataset.lang); });
-        });
+            // Lingua: ?lang=en nell'URL, altrimenti l'ultima scelta, altrimenti italiano
+            let savedLang = null;
+            try {
+                savedLang = localStorage.getItem("lang");
+            } catch (e) {}
+            setLanguage(new URLSearchParams(location.search).get("lang") || savedLang || "it");
 
-        // Lingua: ?lang=en nell'URL, altrimenti l'ultima scelta, altrimenti italiano
-        let savedLang = null;
-        try { savedLang = localStorage.getItem("lang"); } catch (e) {}
-        setLanguage(new URLSearchParams(location.search).get("lang") || savedLang || "it");
+            // Conto alla rovescia fino a Capodanno: mezzanotte del 1° gennaio 2027, ora italiana
+            const countDownDate = new Date("2027-01-01T00:00:00+01:00").getTime();
 
-        // Conto alla rovescia fino a Capodanno: mezzanotte del 1° gennaio 2027, ora italiana
-        const countDownDate = new Date("2027-01-01T00:00:00+01:00").getTime();
-
-        function pad(n) {
-            return n < 10 ? "0" + n : String(n);
-        }
-
-        function updateCountdown() {
-            const distance = countDownDate - Date.now();
-
-            if (distance <= 0) {
-                clearInterval(countdownTimer);
-                const countdown = document.querySelector(".countdown");
-                countdown.innerHTML = '<h2 data-i18n="live"></h2>';
-                countdown.querySelector("h2").textContent = translations[currentLang].live;
-                return;
+            function pad(n) {
+                return n < 10 ? "0" + n : String(n);
             }
 
-            document.getElementById("days").textContent = pad(Math.floor(distance / 86400000));
-            document.getElementById("hours").textContent = pad(Math.floor((distance % 86400000) / 3600000));
-            document.getElementById("minutes").textContent = pad(Math.floor((distance % 3600000) / 60000));
-            document.getElementById("seconds").textContent = pad(Math.floor((distance % 60000) / 1000));
-        }
+            function updateCountdown() {
+                const distance = countDownDate - Date.now();
 
-        const countdownTimer = setInterval(updateCountdown, 1000);
-        updateCountdown();
-    </script>
-</body>
+                if (distance <= 0) {
+                    clearInterval(countdownTimer);
+                    const countdown = document.querySelector(".countdown");
+                    countdown.innerHTML = '<h2 data-i18n="live"></h2>';
+                    countdown.querySelector("h2").textContent = translations[currentLang].live;
+                    return;
+                }
+
+                document.getElementById("days").textContent = pad(Math.floor(distance / 86400000));
+                document.getElementById("hours").textContent = pad(Math.floor((distance % 86400000) / 3600000));
+                document.getElementById("minutes").textContent = pad(Math.floor((distance % 3600000) / 60000));
+                document.getElementById("seconds").textContent = pad(Math.floor((distance % 60000) / 1000));
+            }
+
+            const countdownTimer = setInterval(updateCountdown, 1000);
+            updateCountdown();
+        </script>
+    </body>
 </html>
